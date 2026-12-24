@@ -61,14 +61,15 @@ body {
   z-index: 5;
 }
 
-.hud-left {
+.hud-left,
+.hud-right {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
 }
 
 .hud-badge {
-  background: rgba(43, 26, 14, 0.88);
+  background: rgba(43, 26, 14, 0.9);
   border: 2px solid var(--brass);
   border-radius: 8px;
   padding: 8px 14px;
@@ -76,6 +77,27 @@ body {
   align-items: center;
   gap: 10px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.hud-btn {
+  pointer-events: auto;
+  background: rgba(43, 26, 14, 0.9);
+  border: 2px solid var(--brass);
+  border-radius: 8px;
+  color: var(--parchment);
+  font-size: 1.15rem;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.hud-btn:hover {
+  transform: translateY(-2px);
+  background: var(--wood-mid);
 }
 
 .hud-label {
@@ -93,6 +115,16 @@ body {
 
 .timer-badge.warning .hud-value {
   color: #ff6b57;
+}
+
+.battery-badge.low-battery {
+  border-color: #ff6b57;
+  animation: pulseWarn 0.7s infinite alternate;
+}
+
+@keyframes pulseWarn {
+  from { box-shadow: 0 0 6px rgba(255, 107, 87, 0.4); }
+  to { box-shadow: 0 0 16px rgba(255, 107, 87, 0.95); }
 }
 
 /* Dual Battery Gauge */
@@ -134,7 +166,7 @@ body {
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(20, 12, 7, 0.72);
+  background: rgba(20, 12, 7, 0.74);
   backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;

@@ -17,7 +17,7 @@
           <span class="hud-label">LEVEL</span>
           <span id="hud-level" class="hud-value">1</span>
         </div>
-        <div class="hud-badge battery-badge">
+        <div class="hud-badge battery-badge" id="battery-badge">
           <span class="hud-label">BATTERY</span>
           <div class="dual-battery">
             <div class="battery-cell"><div id="battery-fill-1" class="battery-fill"></div></div>
@@ -25,9 +25,13 @@
           </div>
         </div>
       </div>
-      <div class="hud-badge timer-badge">
-        <span class="hud-label">TIME</span>
-        <span id="hud-timer" class="hud-value">60s</span>
+      <div class="hud-right">
+        <button id="mute-btn" class="hud-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="hud-restart-btn" class="hud-btn" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+        <div class="hud-badge timer-badge">
+          <span class="hud-label">TIME</span>
+          <span id="hud-timer" class="hud-value">60s</span>
+        </div>
       </div>
     </div>
 
@@ -63,21 +67,21 @@
       </div>
     </div>
 
-    <!-- Level Completed Overlay -->
+    <!-- Level Completed / Win Overlay -->
     <div id="level-complete-overlay" class="overlay hidden">
       <div class="status-card">
         <h2 id="level-complete-title">Level Completed!</h2>
-        <p id="level-complete-msg">The attic clockwork is balanced. Preparing next stage...</p>
+        <p id="level-complete-msg">The attic clockwork is balanced. Advancing to Level 2...</p>
         <button id="play-again-btn" class="btn btn-primary hidden">Play Again</button>
       </div>
     </div>
 
-    <!-- Time Up / Restart Overlay -->
+    <!-- Game Over Overlay -->
     <div id="game-over-overlay" class="overlay hidden">
       <div class="status-card">
-        <h2>Time's Up!</h2>
+        <h2>Game Over</h2>
         <p>The attic clock struck zero. Press <strong>R</strong> or click below to try again.</p>
-        <button id="retry-btn" class="btn btn-primary">Retry Level</button>
+        <button id="retry-btn" class="btn btn-primary">Restart Level</button>
       </div>
     </div>
   </div>
