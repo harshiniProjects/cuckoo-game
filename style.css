@@ -8,6 +8,7 @@
   --parchment: #f5e6c8;
   --ink: #2b1a0e;
   --accent-red: #b83b2b;
+  --battery-green: #69c96d;
 }
 
 * {
@@ -55,15 +56,22 @@ body {
   right: 16px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   pointer-events: none;
   z-index: 5;
+}
+
+.hud-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
 }
 
 .hud-badge {
   background: rgba(43, 26, 14, 0.88);
   border: 2px solid var(--brass);
   border-radius: 8px;
-  padding: 8px 16px;
+  padding: 8px 14px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -87,6 +95,41 @@ body {
   color: #ff6b57;
 }
 
+/* Dual Battery Gauge */
+.dual-battery {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.battery-cell {
+  width: 34px;
+  height: 16px;
+  border: 2px solid var(--brass-light);
+  border-radius: 3px;
+  background: rgba(20, 12, 7, 0.8);
+  padding: 1px;
+  position: relative;
+}
+
+.battery-cell::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 3px;
+  width: 2px;
+  height: 6px;
+  background: var(--brass-light);
+}
+
+.battery-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--battery-green);
+  border-radius: 1px;
+  transition: width 0.08s linear, background-color 0.2s ease;
+}
+
 /* Overlays */
 .overlay {
   position: absolute;
@@ -104,9 +147,10 @@ body {
   display: none !important;
 }
 
-/* Welcome Card */
+/* Cards */
 .welcome-card,
-.modal-card {
+.modal-card,
+.status-card {
   position: relative;
   background: linear-gradient(145deg, #f8ebd2, #e5cfa8);
   color: var(--ink);
@@ -118,6 +162,18 @@ body {
   max-width: 500px;
   width: 100%;
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+}
+
+.status-card h2 {
+  font-size: 2rem;
+  color: var(--wood-dark);
+  margin-bottom: 10px;
+}
+
+.status-card p {
+  font-size: 1.05rem;
+  margin-bottom: 20px;
+  color: var(--wood-mid);
 }
 
 .title-ornament {
@@ -155,7 +211,7 @@ body {
   padding: 12px 32px;
   border-radius: 8px;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
   width: 220px;
   border: 2px solid var(--wood-dark);
 }
@@ -232,7 +288,8 @@ body {
 
 @media (max-width: 600px) {
   .welcome-card,
-  .modal-card {
+  .modal-card,
+  .status-card {
     padding: 24px 20px;
   }
 
@@ -242,5 +299,9 @@ body {
 
   .hud-badge {
     padding: 6px 10px;
+  }
+
+  .battery-cell {
+    width: 24px;
   }
 }
