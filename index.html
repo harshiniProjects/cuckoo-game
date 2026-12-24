@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuckoo Gyroscope</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD (hidden until Play is clicked) -->
+    <div id="hud" class="hidden">
+      <div class="hud-badge">
+        <span class="hud-label">LEVEL</span>
+        <span id="hud-level" class="hud-value">1</span>
+      </div>
+      <div class="hud-badge timer-badge">
+        <span class="hud-label">TIME</span>
+        <span id="hud-timer" class="hud-value">60s</span>
+      </div>
+    </div>
+
+    <!-- Welcome Screen Overlay -->
+    <div id="welcome-screen" class="overlay">
+      <div class="welcome-card">
+        <div class="title-ornament">⚙ 🕰️ ⚙</div>
+        <h1 class="game-title">Cuckoo Gyroscope</h1>
+        <p class="game-subtitle">An Antique Clockmaker's Attic Puzzle</p>
+        <div class="welcome-buttons">
+          <button id="play-btn" class="btn btn-primary">Play</button>
+          <button id="how-to-play-btn" class="btn btn-secondary">How to Play</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions Popup Modal -->
+    <div id="instructions-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <button id="close-modal-btn" class="close-btn" aria-label="Close instructions">&times;</button>
+        <h2 id="modal-title">How to Play</h2>
+        <div class="modal-body">
+          <p>Welcome to the <strong>Clockmaker's Attic</strong>! Help the little cuckoo bird navigate the antique gears and wooden platforms.</p>
+          <ul>
+            <li><strong>Goal:</strong> Guide the cuckoo bird safely through the clockwork mechanisms before time runs out.</li>
+            <li><strong>Level 1:</strong> You have <strong>60 seconds</strong> to complete the attic puzzle.</li>
+            <li><strong>Level 2:</strong> A faster <strong>30-second</strong> challenge awaits!</li>
+            <li><strong>Controls:</strong> Use <strong>Arrow Keys</strong> or <strong>A / D</strong> to move, and <strong>Space</strong> to jump (coming in Phase 2).</li>
+          </ul>
+        </div>
+        <button id="modal-ok-btn" class="btn btn-primary">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
