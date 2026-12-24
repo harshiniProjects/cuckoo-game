@@ -50,10 +50,11 @@
         <button id="close-modal-btn" class="close-btn" aria-label="Close instructions">&times;</button>
         <h2 id="modal-title">How to Play</h2>
         <div class="modal-body">
-          <p>Welcome to the <strong>Clockmaker's Attic</strong>! Stabilize the tilting clockwork bridge to unlock the exit door before time runs out.</p>
+          <p>Welcome to the <strong>Clockmaker's Attic</strong>! Stabilize the tilting clockwork bridges to unlock the exit door before time runs out.</p>
           <ul>
             <li><strong>Arrow Keys:</strong> Move left/right &amp; jump (Up Arrow).</li>
-            <li><strong>A / D:</strong> Rotate the two-node gyroscope to balance the tilting platform.</li>
+            <li><strong>A / D:</strong> Rotate the outer gyroscope ring.</li>
+            <li><strong>Q / E:</strong> Rotate the inner gyroscope ring (Level 2).</li>
             <li><strong>Space:</strong> High-speed dash (uses dual-battery energy).</li>
             <li><strong>R:</strong> Restart the current level.</li>
           </ul>
@@ -65,8 +66,9 @@
     <!-- Level Completed Overlay -->
     <div id="level-complete-overlay" class="overlay hidden">
       <div class="status-card">
-        <h2>Level Completed!</h2>
+        <h2 id="level-complete-title">Level Completed!</h2>
         <p id="level-complete-msg">The attic clockwork is balanced. Preparing next stage...</p>
+        <button id="play-again-btn" class="btn btn-primary hidden">Play Again</button>
       </div>
     </div>
 
